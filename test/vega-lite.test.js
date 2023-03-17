@@ -16,7 +16,7 @@ const dataset = {
 };
 
 const chart = data => {
-	const spec = {
+	return {
 		$schema: 'https://vega.github.io/schema/vega-lite/v5.json',
 		description: 'A simple bar chart with embedded data.',
 		data,
@@ -26,7 +26,6 @@ const chart = data => {
 			y: {field: 'b', type: 'quantitative'}
 		}
 	};
-	return vegaEmbed('#body', spec);
 }
 
 await plot(chart, [dataset], {
